@@ -400,16 +400,7 @@ for(let i=1;i<_menu.length;i++){t+="<<к~"+(1+(i-1)*ii)+"/13~0~"+ii+"/13~1~"+_me
 }else{z=_menu[1];zz=z.replace(/\d+$/,'');zk=z.split('_')[0];
 console.log("z="+z)
 if(action===0){
-if(z=="animal"){
-mas_base=[
-[["медведя","bear.png"],["лису","fox.png"],["белку","squirrel.png"],["зайца","rabbit.png"],["волка","wolf.png"],["ёжика","hedgehog.png"]],
-[["слона","elephant.png"],["жирафа","giraffe.png"],["льва","lion.png"],["тигра","tigr.png"],["обезьяну","monkey.png"],["зебру","zebra.png"]],
-[["кошку","cat.png"],["собаку","dog.png"],["корову","cow.png"],["свинью","pig.png"],["лошадь","horse.png"],["козу","goat.png"]],
-[["попугая","parrot.png"],["орла","eagle.png"],["сову","owl.png"],["петуха","rooster.png"],["голубя","pigeon.png"],["павлина","peacock.png"]],
-[["акулу","shark.png"],["кита","whale.png"],["дельфина","dolphin.png"],["черепаху","turtle.png"],["осьминога","octopus.png"],["медузу","jellyfish.png"]],
-[["бабочку","butterfly.png"],["пчелу","bee.png"],["кузнечика","grasshopper.png"],["паука","spider.png"],["улитку","snail.png"],["муху","fly.png"]]
-];
-}else if(z=="eng_word1"){
+if(z=="eng_word1"){
 mas_base=[
 [["ноль","zero"],["один","one"],["два","two"],["три","three"],["четыре","four"],["пять","five"],["шесть","six"],["семь","seven"],["восемь","eight"],["девять","nine"]],
 [["десять","ten"],["одиннадцать","eleven"],["двенадцать","twelve"],["тринадцать","thirteen"],["четырнадцать","fourteen"],["пятнадцать","fifteen"],["шестнадцать","sixteen"],["семнадцать","seventeen"],["восемнадцать","eighteen"],["девятнадцать","nineteen"],["двадцать","twenty"]],
@@ -842,6 +833,15 @@ mas_base=[
 
 if(action===0){t_z=[];t_v=[];t_o=[];t_e=[];t_q=0;
 if(z=="animal"){t_t="Животные"
+console.log("fffff");
+mas_base=[
+[["медведя","bear.png"],["лису","fox.png"],["белку","squirrel.png"],["зайца","rabbit.png"],["волка","wolf.png"],["ёжика","hedgehog.png"]],
+[["слона","elephant.png"],["жирафа","giraffe.png"],["льва","lion.png"],["тигра","tigr.png"],["обезьяну","monkey.png"],["зебру","zebra.png"]],
+[["кошку","cat.png"],["собаку","dog.png"],["корову","cow.png"],["свинью","pig.png"],["лошадь","horse.png"],["козу","goat.png"]],
+[["попугая","parrot.png"],["орла","eagle.png"],["сову","owl.png"],["петуха","rooster.png"],["голубя","pigeon.png"],["павлина","peacock.png"]],
+[["акулу","shark.png"],["кита","whale.png"],["дельфина","dolphin.png"],["черепаху","turtle.png"],["осьминога","octopus.png"],["медузу","jellyfish.png"]],
+[["бабочку","butterfly.png"],["пчелу","bee.png"],["кузнечика","grasshopper.png"],["паука","spider.png"],["улитку","snail.png"],["муху","fly.png"]]
+];
 const used=new Set();
 while(t_z.length<10){
 const gIdx=Math.floor(Math.random()*mas_base.length);
@@ -849,12 +849,14 @@ const aIdx=Math.floor(Math.random()*mas_base[gIdx].length);
 const key=`${gIdx}|${aIdx}`;
 if(!used.has(key)){
 used.add(key);
-const correctName=mas_base[gIdx][aIdx][0];
-const shuffledGroup=[...mas_base[gIdx]].sort(()=>Math.random()-0.5);
-let s=`<<т~1/13~0~3/13~1~Найди ${correctName}~vopros>>`;
-for(let i=0;i<6;i++){s+=`<<и~${(4+Math.floor(i/2)*3)}/13~${(i%2)/2}~3/13~1/2~p0/${shuffledGroup[i][1]}~zadan('check','${i}')>>`;}
-t_z.push(s);t_v.push(shuffledGroup.findIndex(item=>item[0]===correctName));t_o.push(-1);t_e.push("найти "+correctName+", ");
-}}}
+const p1=mas_base[gIdx][aIdx][0];
+const p2=[...mas_base[gIdx]].sort(()=>Math.random()-0.5);
+let s=`<<т~1/13~0~3/13~1~Найди ${p1}~vopros>>`;
+for(let i=0;i<6;i++){s+=`<<и~${(4+Math.floor(i/2)*3)}/13~${(i%2)/2}~3/13~1/2~p0/${p2[i][1]}~zadan('check','${i}')>>`;}
+t_z.push(s);t_v.push(p2.findIndex(item=>item[0]===p1));t_o.push(-1);t_e.push("найти "+p1+", ");
+}}
+console.log("fffff777");
+}
 
 if(z=="riddles"){t_t="Загадки"
 const used=new Set();
@@ -1239,7 +1241,7 @@ mb1+="печаль3|площадь3|повар2|под ветвями3|полн�
 mb1+="солнце2|стриж2|сынишка1|тропинка1|тропинке1|утёнок2|утро2|цапля1|цикады1|шиповника2|щёки1|юность3|яблоко2|ягодка1|ядро2|якорь2|"
 mb1=mb1.split("1|").join(" - (1 скл,2 скл, 3 скл)|").split("2|").join(" - (2 скл,3 скл,1 скл)|").split("3|").join(" - (3 скл,1 скл,2 скл)|").slice(0,-1);
 }
-const mas_base = mb1.split("|").filter(Boolean);
+mas_base = mb1.split("|").filter(Boolean);
 const makeForm = (w, c) => w.replace(/\(([^)]*)\)/, (m, opts) => {const v = opts.split(",");return c ? v[0] : v[1 + Math.floor(Math.random() * (v.length - 1))];});
 for (let q = 0; q < 8; q++) {
   const p1 = 1 + Math.floor(Math.random() * 3);
@@ -1296,9 +1298,7 @@ mb1+="сироп2|сказка1|словарь2|смородина1|собака
 mb1+="тигр2|топор2|трава1|троллейбус2|туман2|тюль2|у горы1|фасоль3|храбрость3|чувство2|шапка1|юноша1|яблоко2|ядро2|яйцо2|якорь2"
 mb1=mb1.split("1|").join(" - (1 скл,2 скл, 3 скл)|").split("2|").join(" - (2 скл,3 скл,1 скл)|").split("3|").join(" - (3 скл,1 скл,2 скл)|").slice(0,-1);
 }
-
-}
-const mas_base = mb1.split("|").filter(Boolean);
+mas_base = mb1.split("|").filter(Boolean);
 const makeForm=(w,c)=>w.replace(/\(([^)]*)\)/,(m,opts)=>{const v=opts.split(",");return c ? v[0] : v[1+Math.floor(Math.random()*(v.length-1))];});
 for (let q = 0; q < 10; q++) {
   const p1 = 2 + Math.floor(Math.random() * 3);
@@ -1310,6 +1310,7 @@ for (let q = 0; q < 10; q++) {
   for (let i = 0; i < 6; i++) { s += `<<к~${(2 + i * 1.5)}/13~0~1.5/13~1~${p3[i].text}~zadan('click','${i}')~knopki>>`; }
   s += `<<к~11/13~0~2/13~1~Проверить~zadan('check',t_a)~menu>>`;
   t_z.push(s); t_v.push(p4); t_o.push("0~0~0~0~0~0"); t_e.push(0);
+}
 }
 
 
